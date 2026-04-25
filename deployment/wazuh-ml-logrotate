@@ -1,0 +1,10 @@
+/var/log/wazuh-ml/*.json
+/var/log/wazuh-ml/*.log {
+    daily
+    rotate 7
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+}

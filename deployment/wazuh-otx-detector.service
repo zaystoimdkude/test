@@ -1,0 +1,40 @@
+[Unit]
+Description=Wazuh ML OTX Blacklisted IP Detector
+Documentation=https://otx.alienvault.com/api
+After=network-online.target wazuh-manager.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/wazuh-ml
+EnvironmentFile=/opt/wazuh-ml/.env
+# Use absolute path to venv python
+ExecStart=/opt/wazuh-ml/venv/bin/python3 /opt/wazuh-ml/otx_watcher.py \
+    --log /var/ossec/logs/alerts/alerts.json \
+    --output-dir /var/log/wazuh-ml \
+    --model /opt/wazuh-ml/model.joblib
+    
+# Restart policy
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+
+# Resource limits
+MemoryMax=1G
+CPUQuota=50%
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/log/wazuh-ml /opt/wazuh-ml
+ReadOnlyPaths=/var/ossec/logs
+
+# Logging
+StandardOutput=append:/var/log/wazuh-ml/watcher_bg.log
+StandardError=append:/var/log/wazuh-ml/watcher_bg.log
+SyslogIdentifier=wazuh-ml-detector
+
+[Install]
+WantedBy=multi-user.target

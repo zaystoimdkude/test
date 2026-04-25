@@ -1,0 +1,13 @@
+[Unit]
+Description=Timer for Wazuh ML Model Retraining
+Documentation=https://github.com/wazuh/wazuh
+
+[Timer]
+# Run daily at 02:00 AM
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+# Also delay for 15 mins after boot to not choke wazuh startup
+OnBootSec=15min
+
+[Install]
+WantedBy=timers.target

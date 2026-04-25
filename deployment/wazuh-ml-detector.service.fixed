@@ -1,0 +1,38 @@
+[Unit]
+Description=Wazuh ML Threat Detector (ML + OTX + VT)
+Documentation=https://github.com/wazuh/wazuh
+After=network-online.target wazuh-manager.service
+Wants=network-online.target
+BindsTo=wazuh-manager.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/wazuh-ml
+EnvironmentFile=/opt/wazuh-ml/.env
+# Use absolute path to venv python and run as module to handle relative imports
+ExecStart=/opt/wazuh-ml/venv/bin/python3 -m core.otx_watcher --log /var/ossec/logs/alerts/alerts.json --output-dir /var/log/wazuh-ml --model /opt/wazuh-ml/data/model.joblib
+    
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitIntervalSec=0
+
+# Resource limits
+MemoryMax=2G
+CPUQuota=80%
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/log/wazuh-ml /opt/wazuh-ml
+ReadOnlyPaths=/var/ossec/logs
+
+# Logging
+StandardOutput=append:/var/log/wazuh-ml/watcher_bg.log
+StandardError=append:/var/log/wazuh-ml/watcher_bg.log
+SyslogIdentifier=wazuh-ml-detector
+
+[Install]
+WantedBy=multi-user.target

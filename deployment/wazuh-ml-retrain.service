@@ -1,0 +1,24 @@
+[Unit]
+Description=Wazuh ML Model Continuous Retraining
+Documentation=https://github.com/wazuh/wazuh
+After=network-online.target wazuh-manager.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+WorkingDirectory=/opt/wazuh-ml
+Environment=PYTHONPATH=/opt/wazuh-ml
+# Remove old backup and run retraining
+ExecStartPre=-/bin/rm -f /opt/wazuh-ml/data/model_backup.joblib
+ExecStart=/opt/wazuh-ml/venv/bin/python3 /opt/wazuh-ml/training/mlops_retrain.py --fp-file /var/log/wazuh-ml/false_positives.json
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/wazuh-ml /var/log/wazuh-ml
+
+# Logging
+StandardOutput=append:/var/log/wazuh-ml/retrain_bg.log
+StandardError=append:/var/log/wazuh-ml/retrain_bg.log
+SyslogIdentifier=wazuh-ml-retrain

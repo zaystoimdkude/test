@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+
+# Data and Models (Large files)
+data/*.csv
+data/*.joblib
+data/*.json
+datasets_raw/
+archive/
+scratch/
+logs/
+results/
+sim_results/
+.threat_cache.sqlite*
+.process_tracker.sqlite*
+.otx_cache/
+.vt_cache/
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment variables
+.env
